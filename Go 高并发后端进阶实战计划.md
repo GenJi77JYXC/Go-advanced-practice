@@ -32,7 +32,7 @@
 > **阶段目标**：吃透 Goroutine 调度、Channel 通信、Context 超时控制、`net` 与 `net/http` 标准库源码级用法。
 
 ### 1. 手写并发端口与服务扫描器（原 #1）
-- **状态**：🟩 已完成 | **实际耗时**：`1` 天 | **仓库/笔记**：`[01-port-scanner](./01-port-scanner)`
+- **状态**：🟩 已完成 | **实际耗时**：`1` 天 | **仓库/笔记**：[01-port-scanner](https://github.com/GenJi77JYXC/Go-advanced-practice/tree/main/01-port-scanner)
 - **核心技术**：`WaitGroup`、有缓冲 Channel 实现 Worker Pool、`net.DialTimeout`、Banner 抓取
 - **避坑重点**：无限制 `go func()` 会耗尽文件描述符（`too many open files`）
 - **任务清单**：
