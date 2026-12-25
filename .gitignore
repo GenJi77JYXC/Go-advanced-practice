@@ -1,0 +1,47 @@
+# 编译产物
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+bin/
+build/
+dist/
+
+# Go 工作区与依赖
+/vendor/
+go.work
+go.work.sum
+
+# 测试与覆盖率
+coverage.txt
+coverage.html
+*.cover
+*.prof
+*.pprof
+
+# 环境与密钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 编辑器与 IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# 操作系统
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时文件
+*.log
+tmp/
+temp/
