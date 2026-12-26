@@ -42,7 +42,7 @@
   - [x] 完善 `README.md` 与使用示例
 
 ### 2. 编写高并发多线程文件下载器（原 #3）
-- **状态**：🟩 已完成 | **实际耗时**：`__` 天 | **仓库/笔记**：[02-concurrent-downloader](https://github.com/GenJi77JYXC/Go-advanced-practice/tree/main/02-concurrent-downloader)
+- **状态**：🟩 已完成 | **实际耗时**：`1` 天 | **仓库/笔记**：[02-concurrent-downloader](https://github.com/GenJi77JYXC/Go-advanced-practice/tree/main/02-concurrent-downloader)
 - **核心技术**：HTTP `Range` 请求头、`Content-Length`、`os.File.WriteAt` 并发随机写、进度汇总
 - **避坑重点**：多协程写同一文件偏移量计算错误；大文件直接读入内存导致 OOM
 - **任务清单**：
