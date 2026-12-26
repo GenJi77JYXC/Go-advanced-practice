@@ -33,7 +33,7 @@
 │       ├── client.go           # Client 抽象、readPump / writePump 与 closeOnce
 │       ├── hub.go              # Hub 事件循环、广播、私聊、改名与慢客户端剔除
 │       ├── server.go           # TCP Listen/Serve 拆分与 WaitGroup 优雅停机
-│       └── hub_test.go         # 端到端聊天流程、心跳超时、net.Pipe 慢客户端测试
+│       └── hub_test.go         # 端到端聊天流程、心跳超时、net.Pipe 慢客户端与协程泄漏测试
 ├── go.mod
 └── README.md
 ```

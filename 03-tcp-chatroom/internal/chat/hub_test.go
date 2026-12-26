@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net"
+	"runtime"
 	"strings"
 	"sync"
 	"testing"
@@ -230,6 +231,46 @@ func TestChatRoom_SlowClientEvictedWithoutBlockingOthers(t *testing.T) {
 	f := mustReadFrame(t, cliNorm)
 	if f.Type != protocol.TypeSystem || string(f.Payload) != "online nick (1): guest-2" {
 		t.Fatalf("expected only guest-2 online, got (%d, %q)", f.Type, f.Payload)
+	}
+}
+
+func TestChatRoom_NoGoroutineLeakAfterDisconnect(t *testing.T) {
+	base := runtime.NumGoroutine()
+
+	addr, cancel, wait := startTestChatServer(t, 5*time.Second)
+
+	// 三轮「连接 -> 收发 -> 断开」，反复触发 Hub 注册/注销与读写泵的启动与回收
+	for round := 0; round < 3; round++ {
+		conns := make([]net.Conn, 3)
+		for i := range conns {
+			conns[i] = dialChatClient(t, addr)
+			_ = mustReadFrame(t, conns[i]) // 读走欢迎语，确保该连接已注册进 Hub
+		}
+		mustWriteFrame(t, conns[0], protocol.Frame{Type: protocol.TypeChat, Payload: []byte("hi")})
+		_ = mustReadFrame(t, conns[1]) // 确认广播链路已打通
+		for _, c := range conns {
+			_ = c.Close()
+		}
+	}
+
+	// 停机：Serve 内部的 wg.Wait() 会等 Hub 与所有客户端读写泵安全退出
+	cancel()
+	if err := wait(); err != nil {
+		t.Fatalf("Serve() returned error: %v", err)
+	}
+
+	// Serve 都返回了，协程数必须回落到基线，否则就是有协程泄漏
+	deadline := time.Now().Add(2 * time.Second)
+	for {
+		if cur := runtime.NumGoroutine(); cur <= base {
+			return
+		}
+		if time.Now().After(deadline) {
+			buf := make([]byte, 1<<20)
+			n := runtime.Stack(buf, true)
+			t.Fatalf("goroutine leak: baseline=%d current=%d\n%s", base, runtime.NumGoroutine(), buf[:n])
+		}
+		time.Sleep(10 * time.Millisecond)
 	}
 }
 
